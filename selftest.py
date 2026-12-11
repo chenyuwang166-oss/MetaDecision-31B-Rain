@@ -264,6 +264,31 @@ class SelfTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 core.aggregate(logits, {'a': [0], 'b': [1]})
 
+    def test_systemone_answer_fields(self):
+        """Score answers carry score, legend and confidence, choice answers confidence (TypeSafe API examples)."""
+        import server
+        levels = ['Can wait', 'Needs attention this week', 'Needs attention today']
+        payload = {'state': 'synthetic', 'questions': {
+            'urgency': {'type': 'score', 'instructions': 'How urgent?', 'criteria': levels},
+            'certain': {'type': 'score', 'instructions': 'Which level?', 'criteria': [{'level': i} for i in range(5)]},
+            'tone': {'type': 'choice', 'instructions': 'Which tone?', 'criteria': {'angry': 'a', 'calm': 'c', 'excited': 'e'}},
+            'late': {'type': 'boolean', 'instructions': 'Is it late?'}}}
+        result = {'answers': {
+            'urgency': {'type': 'score', 'probabilities': {'0': .1, '1': .1, '2': .8}},
+            'certain': {'type': 'score', 'probabilities': {'0': 0., '1': 1., '2': 0., '3': 0., '4': 0.}},
+            'tone': {'type': 'choice', 'choice': 'calm', 'probabilities': {'angry': .15, 'calm': .8, 'excited': .05}},
+            'late': {'type': 'boolean', 'noul': .98, 'probabilities': {'false': .02, 'true': .98}}}}
+        answers = server.complete_answers(payload, copy.deepcopy(result))['answers']
+        self.assertAlmostEqual(answers['urgency']['score'], 1.7)
+        self.assertAlmostEqual(answers['urgency']['confidence'], .55)
+        self.assertEqual(answers['urgency']['legend'], dict(zip(('0', '1', '2'), levels)))
+        self.assertEqual((answers['certain']['score'], answers['certain']['confidence']), (1., 1.))
+        self.assertEqual(answers['certain']['legend']['4'], {'level': 4})
+        self.assertAlmostEqual(answers['tone']['confidence'], .7)
+        self.assertEqual(answers['late'], result['answers']['late'])
+        for name, answer in answers.items():
+            self.assertEqual(answer['probabilities'], result['answers'][name]['probabilities'])
+
     def test_config_does_not_accept_invalid_quota(self):
         c = copy.deepcopy(pkg_check.read('config.json'))
         c['routing']['quota'] = .9

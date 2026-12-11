@@ -14,7 +14,7 @@
     "LICENSE": "199f78d6c6e3b98c1601e4407aa092af57e42842d195409569c199b0393afac9",
     "MODEL_CARD.md": "311bf55c3eda8fb9e464c0870d662c87fc99ae8f9d1a38fa64e12b9cfed8b59f",
     "MODEL_MANIFEST.json": "d82f71ba20a912a3d5fe1ef8a5a2f8e004be16e7c67df2ee5308864b6832eb5f",
-    "PIPELINE_PROVENANCE.json": "b069a1fdbe6b56867a84ecaad10ce7521cfe135cead029a002c83383f8bf6f44",
+    "PIPELINE_PROVENANCE.json": "d404f31cd805b0e6d0152aa63c42a0fc10b3e84761d0d66db59d0247508e033c",
     "README.md": "91995c8d1a63816e14ec73a3d2c9d25993072592c98ddbbd073ac211d1f445c5",
     "SERVICE_LOCK.json": "c44fa4c8b730d219f5c627977757bbf331e0893fbd03f2e76c4880710fd969a1",
     "attention.py": "9c887f4e5f8ea2858f79a629e684ea71b07359d49d2a0bf31b5f993cb367e547",
@@ -34,10 +34,10 @@
     "reconcile_usage.py": "a381dca414201652f254f5101f08d4cbba27b69c3abeb50e6dad86e0e151aba7",
     "requirements.lock": "4536b444d83518a5d696ebf262aa9d3da156fe2d898f96582e4ab52d70cb4e4d",
     "requirements.measured.lock": "888ec6b0d3fad1a17e9323c1ab9321040303c79df3c9fe43e6f755cf2ab24b91",
-    "selftest.py": "08d5cfceb703748b407ce0223dee2807bf49f27b4f9bbd28c43e9738673699e6",
+    "selftest.py": "2e91f00564aecd0bad3663cbe01bbfe089c7ec6bec58d15395437258eb873063",
     "selftest.sh": "d0cc8cc9068667aec3525861e0d61ac8fc9bb617b90f7fee7818af9dc0af154e",
     "serve.sh": "13008367a9b37988de9c7acfa1d2340ca7dea502fd352887fc61783749d279c3",
-    "server.py": "dbce4f70c2c684ac8ea5069a9dfa1d30aa33a8e1c33d274d91fd3c2a953c6951"
+    "server.py": "a47f1998466749f3458ba112d91f93ead62614544ea99641db48a50c3757a6e1"
   },
   "replaced_documents": {
     "DISCLOSURE.md": {
@@ -49,7 +49,7 @@
       "prepared_sha256": "311bf55c3eda8fb9e464c0870d662c87fc99ae8f9d1a38fa64e12b9cfed8b59f"
     },
     "README.md": {
-      "frozen_sha256": "9dfd776e1d57825c74ca7b8cbb1ce3c938500edb8a2a09020d1e1c33a63fbd13",
+      "frozen_sha256": "47ac580d22169a97e577997f7d33d0f27f1660a444a9ad4612c899c01293acf1",
       "prepared_sha256": "91995c8d1a63816e14ec73a3d2c9d25993072592c98ddbbd073ac211d1f445c5"
     }
   },

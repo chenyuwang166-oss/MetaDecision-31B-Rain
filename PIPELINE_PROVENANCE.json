@@ -38,8 +38,8 @@
   },
   "served_mode": "routed",
   "server_patch": {
-    "change": "install_extensions(): item_deadline with item_rules, then post_calibration",
-    "patched_server_sha256": "dbce4f70c2c684ac8ea5069a9dfa1d30aa33a8e1c33d274d91fd3c2a953c6951",
+    "change": "install_extensions(): item_deadline with item_rules, then post_calibration; complete_answers(): System One score, legend and confidence from the served probabilities",
+    "patched_server_sha256": "a47f1998466749f3458ba112d91f93ead62614544ea99641db48a50c3757a6e1",
     "reference_server_sha256": "2cb085c1bf0f68758097afee55ecad2ef7ecd76dcced00c1b3f927b49151e213"
   },
   "service_policy": {
@@ -133,7 +133,7 @@
     "post_calibration.py": "62a89b2b87cee77322333774a6e081f28646804c926af0f0c0e798a2018b3ffe",
     "quota.py": "8b039bc30c13e6c5a63668f3064fbb311358f9295922a817ec26f09893936f8d",
     "reconcile_usage.py": "a381dca414201652f254f5101f08d4cbba27b69c3abeb50e6dad86e0e151aba7",
-    "server.py": "dbce4f70c2c684ac8ea5069a9dfa1d30aa33a8e1c33d274d91fd3c2a953c6951"
+    "server.py": "a47f1998466749f3458ba112d91f93ead62614544ea99641db48a50c3757a6e1"
   },
   "weights": {
     "evaluated_service_revision": "2feff076f07711fe2fefe7a6fdcedfe4132b773e",
