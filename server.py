@@ -7,11 +7,42 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 if __package__:
-    from .core import ItemFailure, ServiceFailure, UnsupportedRequest, Service, ROOT, load_json, validate_config, apply_profile, validate_calibration, validate_threshold
+    from .core import ALIASES, ItemFailure, ServiceFailure, UnsupportedRequest, Service, ROOT, load_json, validate_config, apply_profile, validate_calibration, validate_threshold
 else:
-    from core import ItemFailure, ServiceFailure, UnsupportedRequest, Service, ROOT, load_json, validate_config, apply_profile, validate_calibration, validate_threshold
+    from core import ALIASES, ItemFailure, ServiceFailure, UnsupportedRequest, Service, ROOT, load_json, validate_config, apply_profile, validate_calibration, validate_threshold
 
 BINDS = ("127.0.0.1", "0.0.0.0")
+
+
+def confidence(kind, p):
+    """TypeSafe System One confidence from the level or choice probabilities p, from 0 to 1 (the formulas
+    of llama.cpp tools/server/server-decision.cpp, which reproduce the TypeSafe API examples)."""
+    n = len(p)
+    if n < 2:
+        return 1.0
+    if kind == 'choice':   # top probability relative to the uniform one
+        return max(0.0, (max(p) - 1 / n) / (1 - 1 / n))
+    mode = p.index(max(p))   # score: mean distance to the mode relative to a uniform distribution's
+    return max(0.0, 1 - sum(x * abs(i - mode) for i, x in enumerate(p)) / (sum(abs(i - (n - 1) / 2) for i in range(n)) / n))
+
+
+def complete_answers(payload, result):
+    """Add the answer fields the System One API requires and core.py does not return: score, legend and
+    confidence for a score answer, confidence for a choice answer. All are derived from the served
+    probabilities, which stay unchanged (score = sum of level x probability, legend = the request's levels)."""
+    for name, answer in result['answers'].items():
+        kind = ALIASES.get(answer['type'])
+        if kind == 'score':
+            levels = payload['questions'][name]['criteria']
+            p = [answer['probabilities'][str(i)] for i in range(len(levels))]
+            answer['score'] = sum(i * x for i, x in enumerate(p))
+            answer['legend'] = {str(i): level for i, level in enumerate(levels)}
+        elif kind == 'choice':
+            p = list(answer['probabilities'].values())
+        else:
+            continue
+        answer['confidence'] = confidence(kind, p)
+    return result
 
 
 def make_handler(service):
@@ -113,7 +144,7 @@ def make_handler(service):
                 return
             # Failures never produce a substitute answer: 422 for one item, 503 for the service.
             try:
-                result = service.answer(payload)
+                result = complete_answers(payload, service.answer(payload))
                 json.dumps(result, allow_nan=False)
             except ItemFailure as exc:
                 print("item failure: "+type(exc.__cause__ or exc).__name__, flush=True)

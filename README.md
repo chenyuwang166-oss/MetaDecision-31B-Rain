@@ -123,6 +123,9 @@ new `WORK`.
   after an engine failure, and from the third consecutive item failure on, the service answers
   every `POST /v1/systemone` with HTTP 503 and `/health` reports `"status": "error"`. No substitute
   answer is ever returned.
+- Answers: `server.py` adds the System One fields `score`, `legend` and `confidence` to score
+  answers and `confidence` to choice answers, derived from the served probabilities, which it does
+  not change.
 
 ## Package checks (offline, no GPU or network)
 
